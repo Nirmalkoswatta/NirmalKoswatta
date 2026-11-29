@@ -49,16 +49,13 @@
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
     .spin{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .in{opacity:0;animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
-    .d1{animation-delay:.15s}.d2{animation-delay:.4s}.d3{animation-delay:.65s}
-    @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
     .caret{animation:blink 1s steps(1) infinite}
     @keyframes blink{50%{opacity:0}}
     .star{animation:tw 3s ease-in-out infinite}
     @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
     text{font-family:'Segoe UI',Inter,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
     .mono{font-family:'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace}
-    @media (prefers-reduced-motion:reduce){*{animation:none!important}.in{opacity:1}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
 
   <g clip-path="url(#frame)">
@@ -112,10 +109,10 @@
 
     <!-- copy -->
     <g transform="translate(70 0)">
-      <text class="in mono" x="0" y="96" font-size="17" fill="#67E8F9" letter-spacing="3">HI THERE, I'M</text>
-      <text class="in d1" x="-3" y="162" font-size="64" font-weight="800" fill="url(#name)" letter-spacing="-1">Nirmal Koswatta</text>
-      <text class="in d2" x="0" y="204" font-size="24" font-weight="500" fill="#E2E8F0">DevOps Engineer · Cloud &amp; Platform · Full-Stack</text>
-      <g class="in d3">
+      <text class="mono" x="0" y="96" font-size="17" fill="#67E8F9" letter-spacing="3">HI THERE, I'M</text>
+      <text x="-3" y="162" font-size="64" font-weight="800" fill="url(#name)" letter-spacing="-1">Nirmal Koswatta</text>
+      <text x="0" y="204" font-size="24" font-weight="500" fill="#E2E8F0">DevOps Engineer · Cloud &amp; Platform · Full-Stack</text>
+      <g>
         <rect x="0" y="226" width="430" height="40" rx="10" fill="#0B1024" fill-opacity=".75" stroke="#8B5CF6" stroke-opacity=".5"/>
         <text class="mono" x="18" y="252" font-size="16" fill="#A5B4FC"><tspan fill="#2DD4BF">$</tspan> build → automate → deploy → scale<tspan class="caret" fill="#22D3EE"> ▍</tspan></text>
       </g>
