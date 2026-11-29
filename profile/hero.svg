@@ -1,122 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="t d">
   <title id="t">Nirmal Koswatta — DevOps Engineer</title>
-  <desc id="d">Animated banner with aurora gradients, a 3D perspective grid and floating isometric cubes.</desc>
+  <desc id="d">Banner in the portfolio palette with a floating stack of isometric cubes.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#070B1A"/>
-      <stop offset=".55" stop-color="#0E1433"/>
-      <stop offset="1" stop-color="#140B2E"/>
-    </linearGradient>
-    <linearGradient id="name" x1="0" y1="0" x2="1" y2="0" spreadMethod="reflect">
-      <stop offset="0" stop-color="#22D3EE"/>
-      <stop offset=".35" stop-color="#A78BFA"/>
-      <stop offset=".7" stop-color="#F472B6"/>
-      <stop offset="1" stop-color="#22D3EE"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0;0 0" dur="8s" repeatCount="indefinite"/>
-    </linearGradient>
-    <radialGradient id="a1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".55"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>
-    <radialGradient id="a2"><stop offset="0" stop-color="#06B6D4" stop-opacity=".45"/><stop offset="1" stop-color="#06B6D4" stop-opacity="0"/></radialGradient>
-    <radialGradient id="a3"><stop offset="0" stop-color="#EC4899" stop-opacity=".35"/><stop offset="1" stop-color="#EC4899" stop-opacity="0"/></radialGradient>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
-    </linearGradient>
-    <mask id="floorMask"><rect x="0" y="250" width="1200" height="130" fill="url(#fade)"/></mask>
-    <clipPath id="frame"><rect width="1200" height="380" rx="22"/></clipPath>
-    <!-- isometric cube, s=40 -->
-    <g id="cube">
-      <path d="M0-40 34.6-20 0 0-34.6-20Z" fill="#C4B5FD"/>
-      <path d="M-34.6-20 0 0V40L-34.6 20Z" fill="#7C3AED"/>
-      <path d="M0 0 34.6-20V20L0 40Z" fill="#22D3EE"/>
-      <path d="M0-40 34.6-20 0 0-34.6-20ZM0 0V40" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1"/>
-    </g>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ecebe6" fill-opacity=".07"/>
+    </pattern>
+    <radialGradient id="glow"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".16"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient>
+    <clipPath id="frame"><rect width="1200" height="360" rx="20"/></clipPath>
+    <!-- isometric cube (s=40): top / left / right faces; colour comes from the parent's fill tones -->
+    <symbol id="cube" viewBox="-36 -42 72 84" overflow="visible">
+      <path d="M0-40 34.6-20 0 0-34.6-20Z" fill="var(--t)"/>
+      <path d="M-34.6-20 0 0V40L-34.6 20Z" fill="var(--l)"/>
+      <path d="M0 0 34.6-20V20L0 40Z" fill="var(--r)"/>
+    </symbol>
   </defs>
   <style>
-    .blob{transform-box:fill-box;transform-origin:center;animation:drift 14s ease-in-out infinite alternate}
-    .b2{animation-duration:18s;animation-delay:-6s}
-    .b3{animation-duration:22s;animation-delay:-3s}
-    @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,-25px) scale(1.15)}100%{transform:translate(-40px,20px) scale(.95)}}
-    .rows{animation:rows 2.4s linear infinite}
-    @keyframes rows{from{transform:translateY(0)}to{transform:translateY(26px)}}
-    .float{transform-box:fill-box;transform-origin:center;animation:float 5s ease-in-out infinite}
-    .f2{animation-delay:-1.2s;animation-duration:6s}
-    .f3{animation-delay:-2.4s;animation-duration:5.5s}
-    .f4{animation-delay:-3.6s;animation-duration:6.5s}
-    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-    .spin{transform-box:fill-box;transform-origin:center;animation:spin 10s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    .caret{animation:blink 1s steps(1) infinite}
+    text{font-family:Inter,'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif}
+    .serif{font-family:'Instrument Serif',Georgia,'Times New Roman',serif}
+    .mono{font-family:'JetBrains Mono',Consolas,'SF Mono',Menlo,monospace}
+    .sky{--t:#bae6fd;--l:#38bdf8;--r:#0e7490}
+    .mint{--t:#bbf7d0;--l:#4ade80;--r:#15803d}
+    .amber{--t:#fde68a;--l:#fbbf24;--r:#b45309}
+    .rose{--t:#fecdd3;--l:#fb7185;--r:#be123c}
+    .lav{--t:#ddd6fe;--l:#a78bfa;--r:#6d28d9}
+    .float{animation:float 6s ease-in-out infinite}
+    .f2{animation-delay:-1.5s}.f3{animation-delay:-3s}.f4{animation-delay:-4.5s}.f5{animation-delay:-2.2s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    .glow{transform-box:fill-box;transform-origin:center;animation:breathe 9s ease-in-out infinite}
+    @keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:.7}}
+    .caret{animation:blink 1.1s steps(1) infinite}
     @keyframes blink{50%{opacity:0}}
-    .star{animation:tw 3s ease-in-out infinite}
-    @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
-    text{font-family:'Segoe UI',Inter,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}
-    .mono{font-family:'JetBrains Mono','Cascadia Code',Consolas,'SF Mono',Menlo,monospace}
     @media (prefers-reduced-motion:reduce){*{animation:none!important}}
   </style>
 
   <g clip-path="url(#frame)">
-    <rect width="1200" height="380" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="#0e0e0c"/>
+    <rect width="1200" height="360" fill="url(#dots)"/>
+    <ellipse class="glow" cx="960" cy="180" rx="300" ry="220" fill="url(#glow)"/>
 
-    <!-- aurora -->
-    <ellipse class="blob" cx="260" cy="90" rx="320" ry="170" fill="url(#a1)"/>
-    <ellipse class="blob b2" cx="950" cy="120" rx="300" ry="170" fill="url(#a2)"/>
-    <ellipse class="blob b3" cx="640" cy="330" rx="360" ry="140" fill="url(#a3)"/>
-
-    <!-- stars -->
-    <g fill="#E0E7FF">
-      <circle class="star" cx="90" cy="50" r="1.4"/>
-      <circle class="star" cx="420" cy="34" r="1" style="animation-delay:-1s"/>
-      <circle class="star" cx="610" cy="70" r="1.3" style="animation-delay:-2s"/>
-      <circle class="star" cx="780" cy="28" r="1" style="animation-delay:-.5s"/>
-      <circle class="star" cx="1130" cy="60" r="1.5" style="animation-delay:-1.6s"/>
-      <circle class="star" cx="1010" cy="250" r="1" style="animation-delay:-2.4s"/>
-      <circle class="star" cx="40" cy="210" r="1.2" style="animation-delay:-.8s"/>
-    </g>
-
-    <!-- 3D perspective floor: vertical lines converge to (600,250), rows scroll toward viewer -->
-    <g mask="url(#floorMask)" stroke="#8B5CF6" stroke-opacity=".55" stroke-width="1" fill="none">
-      <path d="M600 250-600 380M600 250-300 380M600 250 0 380M600 250 200 380M600 250 400 380M600 250 520 380M600 250 680 380M600 250 800 380M600 250 1000 380M600 250 1200 380M600 250 1500 380M600 250 1800 380"/>
-      <g class="rows">
-        <path d="M0 250H1200M0 254H1200M0 262H1200M0 276H1200M0 298H1200M0 330H1200M0 372H1200"/>
-      </g>
-    </g>
-    <line x1="0" y1="250" x2="1200" y2="250" stroke="#22D3EE" stroke-opacity=".6" filter="url(#glow)"/>
-
-    <!-- floating isometric cubes (containers) -->
-    <g transform="translate(965 175)">
-      <ellipse cx="0" cy="72" rx="70" ry="12" fill="#000" opacity=".35"/>
-      <g class="float"><use href="#cube" transform="translate(0 0)"/></g>
-      <g class="float f2"><use href="#cube" transform="translate(-78 -30) scale(.7)"/></g>
-      <g class="float f3"><use href="#cube" transform="translate(80 -54) scale(.55)"/></g>
-      <g class="float f4"><use href="#cube" transform="translate(4 -112) scale(.45)"/></g>
-      <!-- orbit ring with a node travelling the ellipse -->
-      <g transform="rotate(-14)">
-        <ellipse cx="0" cy="0" rx="150" ry="44" fill="none" stroke="#A78BFA" stroke-opacity=".45" stroke-dasharray="4 8">
-          <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="6s" repeatCount="indefinite"/>
+    <!-- isometric stack: one hue per contribution year, matching the activity card -->
+    <g transform="translate(960 190)">
+      <ellipse cx="0" cy="112" rx="120" ry="16" fill="#000" opacity=".45"/>
+      <g class="float"><use href="#cube" class="sky" x="-36" y="-2" width="72" height="84"/></g>
+      <g class="float f2"><use href="#cube" class="rose" x="-105" y="-42" width="72" height="84"/></g>
+      <g class="float f3"><use href="#cube" class="amber" x="33" y="-42" width="72" height="84"/></g>
+      <g class="float f4"><use href="#cube" class="mint" x="-36" y="-82" width="72" height="84"/></g>
+      <g class="float f5"><use href="#cube" class="lav" x="-18" y="-150" width="36" height="42"/></g>
+      <g transform="rotate(-12)">
+        <ellipse rx="175" ry="46" fill="none" stroke="#7dd3fc" stroke-opacity=".35" stroke-dasharray="3 9">
+          <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="8s" repeatCount="indefinite"/>
         </ellipse>
-        <circle r="6" fill="#22D3EE" filter="url(#glow)">
-          <animateMotion dur="6s" repeatCount="indefinite" path="M150 0A150 44 0 1 1-150 0A150 44 0 1 1 150 0"/>
-        </circle>
-        <circle r="4" fill="#F472B6" filter="url(#glow)">
-          <animateMotion dur="6s" begin="-3s" repeatCount="indefinite" path="M150 0A150 44 0 1 1-150 0A150 44 0 1 1 150 0"/>
+        <circle r="4.5" fill="#7dd3fc">
+          <animateMotion dur="8s" repeatCount="indefinite" path="M175 0A175 46 0 1 1-175 0A175 46 0 1 1 175 0"/>
         </circle>
       </g>
     </g>
 
-    <!-- copy -->
-    <g transform="translate(70 0)">
-      <text class="mono" x="0" y="96" font-size="17" fill="#67E8F9" letter-spacing="3">HI THERE, I'M</text>
-      <text x="-3" y="162" font-size="64" font-weight="800" fill="url(#name)" letter-spacing="-1">Nirmal Koswatta</text>
-      <text x="0" y="204" font-size="24" font-weight="500" fill="#E2E8F0">DevOps Engineer · Cloud &amp; Platform · Full-Stack</text>
-      <g>
-        <rect x="0" y="226" width="430" height="40" rx="10" fill="#0B1024" fill-opacity=".75" stroke="#8B5CF6" stroke-opacity=".5"/>
-        <text class="mono" x="18" y="252" font-size="16" fill="#A5B4FC"><tspan fill="#2DD4BF">$</tspan> build → automate → deploy → scale<tspan class="caret" fill="#22D3EE"> ▍</tspan></text>
-      </g>
+    <g transform="translate(72 0)">
+      <text class="mono" x="0" y="98" font-size="13" fill="#7dd3fc" letter-spacing="3">DEVOPS · CLOUD · PLATFORM</text>
+      <text class="serif" x="-2" y="170" font-size="76" fill="#ecebe6">Nirmal <tspan font-style="italic" fill="#7dd3fc">Koswatta</tspan></text>
+      <text x="0" y="214" font-size="20" fill="#9c998f">I build and run the platforms that ship the code.</text>
+      <rect x="0" y="244" width="404" height="42" rx="10" fill="#161613" stroke="#ecebe6" stroke-opacity=".1"/>
+      <text class="mono" x="18" y="271" font-size="15" fill="#ecebe6"><tspan fill="#86efac">$</tspan> build → automate → deploy → scale<tspan class="caret" fill="#7dd3fc"> ▍</tspan></text>
     </g>
   </g>
-  <rect x=".5" y=".5" width="1199" height="379" rx="22" fill="none" stroke="#A78BFA" stroke-opacity=".25"/>
+  <rect x=".5" y=".5" width="1199" height="359" rx="20" fill="none" stroke="#ecebe6" stroke-opacity=".1"/>
 </svg>

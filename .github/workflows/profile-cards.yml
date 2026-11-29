@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/profile-cards.yml", "README.md"]
+    paths: [".github/workflows/profile-cards.yml", "scripts/**"]
 
 concurrency:
   group: profile-cards
@@ -17,8 +17,6 @@ permissions:
 
 env:
   USER: NirmalKoswatta
-  STATS_COMMON: show_icons=true&include_all_commits=true&hide_border=true
-  LANGS_COMMON: layout=compact&langs_count=8&hide_border=true&hide=html,css,scss
 
 jobs:
   cards:
@@ -26,54 +24,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Optional: add a fine-grained PAT as secret PROFILE_STATS_PAT to include private-repo stats.
-      - name: Stats (dark)
-        uses: stats-organization/github-readme-stats-action@v2
+      - uses: actions/setup-python@v5
         with:
-          card: stats
-          options: username=${{ env.USER }}&${{ env.STATS_COMMON }}&theme=github_dark
-          path: profile/stats-dark.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
+          python-version: "3.12"
 
-      - name: Stats (light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=${{ env.USER }}&${{ env.STATS_COMMON }}&theme=default
-          path: profile/stats-light.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Top languages (dark)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ env.USER }}&${{ env.LANGS_COMMON }}&theme=github_dark
-          path: profile/top-langs-dark.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: Top languages (light)
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ env.USER }}&${{ env.LANGS_COMMON }}&theme=default
-          path: profile/top-langs-light.svg
-          token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
-          fail_on_error: true
-
-      - name: 3D contribution calendar
-        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+      # All-time contributions: GitHub's calendar is one year per query, so the script stitches every year.
+      - name: All-time contribution card
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ env.USER }}
+        run: |
+          python scripts/contributions.py --self-test
+          python scripts/contributions.py "$USER" profile/contributions.svg
 
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg profile-3d-contrib/*.svg
+          git add profile/contributions.svg
           git diff --staged --quiet && { echo "No changes"; exit 0; }
           git commit -m "chore: update profile cards"
           git push
@@ -86,8 +53,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
+            dist/github-snake.svg?color_snake=#0369a1&color_dots=#ebe8df,#bae6fd,#7dd3fc,#0ea5e9,#0369a1
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#7dd3fc&color_dots=#1e1e1a,#164e63,#0e7490,#38bdf8,#7dd3fc
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
