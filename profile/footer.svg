@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" role="img" aria-label="Animated wave footer: Thanks for visiting">
+  <defs>
+    <linearGradient id="w" x1="0" x2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset=".5" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <!-- 2400px wide wave so a -1200px loop is seamless -->
+    <path id="wave" d="M0 70Q150 30 300 70T600 70T900 70T1200 70T1500 70T1800 70T2100 70T2400 70V140H0Z"/>
+  </defs>
+  <style>
+    .l{animation:slide 12s linear infinite}
+    .l2{animation-duration:18s;animation-direction:reverse}
+    .l3{animation-duration:9s}
+    @keyframes slide{to{transform:translateX(-1200px)}}
+    text{font-family:'Segoe UI',Inter,-apple-system,Roboto,Helvetica,Arial,sans-serif}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+  <g fill="url(#w)">
+    <g transform="translate(0 -12)"><use href="#wave" class="l" opacity=".25"/></g>
+    <g transform="translate(0 6)"><use href="#wave" class="l l2" opacity=".4"/></g>
+    <g transform="translate(0 26)"><use href="#wave" class="l l3" opacity=".85"/></g>
+  </g>
+  <text x="600" y="122" text-anchor="middle" font-size="18" font-weight="600" fill="#fff" letter-spacing="2">THANKS FOR VISITING · KEEP SHIPPING</text>
+</svg>

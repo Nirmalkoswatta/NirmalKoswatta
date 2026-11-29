@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/profile-cards.yml"]
+    paths: [".github/workflows/profile-cards.yml", "README.md"]
 
 concurrency:
   group: profile-cards
@@ -63,11 +63,17 @@ jobs:
           token: ${{ secrets.PROFILE_STATS_PAT || secrets.GITHUB_TOKEN }}
           fail_on_error: true
 
+      - name: 3D contribution calendar
+        uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ env.USER }}
+
       - name: Commit cards
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add profile/*.svg
+          git add profile/*.svg profile-3d-contrib/*.svg
           git diff --staged --quiet && { echo "No changes"; exit 0; }
           git commit -m "chore: update profile cards"
           git push
