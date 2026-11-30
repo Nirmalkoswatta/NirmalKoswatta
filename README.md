@@ -122,7 +122,7 @@ off-duty:  boxing 🥊 (discipline, focus and consistency carry straight into on
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake-dark.svg" />
     <img src="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake.svg" width="100%" alt="Snake eating my contribution graph" />
   </picture>
-</p>
+</p> 
 
 <p align="center">
   <b>Hiring for DevOps or platform work?</b> <a href="mailto:nirmalkoza@gmail.com">Email me</a> or message me on <a href="https://linkedin.com/in/nirmal-koswatta-a7889b281">LinkedIn</a>.<br/>
