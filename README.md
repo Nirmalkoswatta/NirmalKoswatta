@@ -6,7 +6,7 @@
   <b>DevOps Engineer · SLIIT Computer Science graduate · Sri Lanka</b><br/>
   I run Kubernetes, GitOps and CI/CD for real production apps, and I can build the apps too.<br/>
   <sub>🟢 Open to <b>DevOps / Platform / Cloud Engineering</b> roles</sub>
-</p>
+</p>      
 
 <p align="center">
   <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="https://img.shields.io/badge/Portfolio-0369a1?style=for-the-badge&logo=googlechrome&logoColor=ffffff" alt="Portfolio" /></a>
