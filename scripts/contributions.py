@@ -15,13 +15,6 @@ from collections import OrderedDict
 
 API = "https://api.github.com/graphql"
 
-# Portfolio palette (Desktop/portfolio/src/styles/_tokens.scss, dark theme).
-BG, SURFACE, TEXT, MUTED, ACCENT = "#0e0e0c", "#161613", "#ecebe6", "#9c998f", "#7dd3fc"
-LINE = "rgba(236,235,230,.10)"
-# One calm hue per year; the newest year always gets the portfolio accent (sky).
-YEAR_HUES = ["#c4b5fd", "#86efac", "#fcd34d", "#fda4af", ACCENT]
-
-
 def gql(token, query, variables):
     req = urllib.request.Request(
         API,
@@ -82,94 +75,70 @@ def esc(s):
 
 
 def render(s, today):
-    W, H = 1200, 470
+    """Project the monthly series as the front edge of a wireframe terrain."""
     months = list(s["months"].items())
-    years = sorted({k[:4] for k, _ in months})
-    hue = {y: YEAR_HUES[-len(years) + i] if len(years) <= len(YEAR_HUES) else YEAR_HUES[i % len(YEAR_HUES)]
-           for i, y in enumerate(years)}
-    peak = max([v for _, v in months] + [1])
+    peak = max(1, *(count for _, count in months))
+    left, right, floor = 56, 961, 399
+    step = (right - left) / max(len(months) - 1, 1)
+    points = [(left + i * step, floor - 143 * count / peak)
+              for i, (_, count) in enumerate(months)]
 
-    # Chart geometry: oblique 3D bars on a floor.
-    left, right, base_y, max_h, depth = 70, W - 90, 400, 190, 10
-    n = max(len(months), 1)
-    slot = (right - left) / n
-    bw = max(min(slot * 0.62, 26), 4)
+    def ridge(dx, dy):
+        return "M" + " L".join(f"{x + dx:.1f} {y + dy:.1f}" for x, y in points)
 
-    def shade(hex_, f):
-        r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
-        return "#%02x%02x%02x" % tuple(max(0, min(255, int(c * f))) for c in (r, g, b))
+    layers = []
+    for depth in range(8, -1, -1):
+        dx, dy = depth * 5, -depth * 3
+        color = "#86f2db" if depth == 0 else "#396c80"
+        layers.append(f'<path d="{ridge(dx, dy)}" stroke="{color}"/>')
+    for x, y in points:
+        layers.append(f'<path d="M{x:.1f} {y:.1f}l40 -24" stroke="#477d87"/>')
 
-    bars, labels = [], []
-    for i, (key, v) in enumerate(months):
-        x = left + i * slot + (slot - bw) / 2
-        h = max(v / peak * max_h, 2)
-        c = hue[key[:4]]
-        top = base_y - h
-        is_now = key == f"{today.year}-{today.month:02d}"
-        bars.append(
-            f'<g class="bar" style="animation-delay:{i * 0.06:.2f}s"><title>{key}: {v} contributions</title>'
-            f'<path d="M{x + bw:.1f} {base_y}l{depth} -{depth}V{top - depth:.1f}l-{depth} {depth}Z" fill="{shade(c, .55)}"/>'
-            f'<rect x="{x:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{shade(c, .82)}"/>'
-            f'<path d="M{x:.1f} {top:.1f}l{depth} -{depth}h{bw:.1f}l-{depth} {depth}Z" fill="{c}"/>'
-            + (f'<circle class="pulse" cx="{x + bw / 2 + depth / 2:.1f}" cy="{top - depth - 12:.1f}" r="4" fill="{c}"/>' if is_now else "")
-            + "</g>"
-        )
-        if key.endswith("-01") or i == 0:
-            labels.append(f'<text x="{x:.1f}" y="{base_y + 30}" class="yr" fill="{c}">{key[:4]}</text>')
-
+    labels = []
+    last_x = -100
+    for (month, _), (x, _) in zip(months, points):
+        if (month.endswith("-01") or not labels) and x - last_x > 52:
+            labels.append(f'<text x="{x:.1f}" y="427">{month[:4]}</text>')
+            last_x = x
+    best_month, best_value = s["best"]
+    best_label = dt.date.fromisoformat(best_month + "-01").strftime("%b %Y")
     first = dt.date.fromisoformat(s["first"]).strftime("%b %Y")
-    best_key, best_val = s["best"]
-    best_lbl = dt.date.fromisoformat(best_key + "-01").strftime("%b %Y") if best_key else "—"
-    stats = [
-        (f"{s['total']:,}", "Total contributions", f"since {first}"),
-        (f"{s['current']}", "Current streak", "days in a row"),
-        (f"{s['longest']}", "Longest streak", "days"),
-        (f"{best_val:,}", "Best month", best_lbl),
-    ]
-    stat_svg = []
-    for i, (big, lbl, sub) in enumerate(stats):
-        x = 70 + i * 270
-        stat_svg.append(
-            f'<g transform="translate({x} 0)">'
-            + (f'<line x1="-28" y1="70" x2="-28" y2="140" stroke="{LINE}"/>' if i else "")
-            + f'<text y="72" class="lbl">{esc(lbl).upper()}</text>'
-            f'<text y="124" class="big">{esc(big)}</text>'
-            f'<text y="148" class="sub">{esc(sub)}</text></g>'
-        )
-    grid = "".join(
-        f'<line x1="{left}" x2="{right + depth}" y1="{base_y - max_h * f:.0f}" y2="{base_y - max_h * f:.0f}" stroke="{LINE}" stroke-dasharray="2 6"/>'
-        for f in (0.25, 0.5, 0.75, 1)
-    )
-    legend = "".join(
-        f'<g transform="translate({W - 90 - (len(years) - i) * 78} 40)"><rect width="10" height="10" rx="2" y="-9" fill="{hue[y]}"/>'
-        f'<text x="16" class="sub">{y}</text></g>'
-        for i, y in enumerate(years)
-    )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
-<title id="t">All-time GitHub contributions: {s['total']:,} since {first}; current streak {s['current']} days, longest {s['longest']} days.</title>
+    metrics = [(f"{s['total']:,}", "TOTAL CONTRIBUTIONS", f"since {first}"),
+               (s["current"], "CURRENT STREAK", "days"),
+               (s["longest"], "LONGEST STREAK", "days"),
+               (f"{best_value:,}", "BEST MONTH", best_label)]
+    stats = []
+    for i, (value, label, detail) in enumerate(metrics):
+        stats.append(f'<g transform="translate({left+i*243} 0)"><text y="99">{label}</text>'
+                     f'<text y="147" class="value">{value}</text><text y="174">{detail}</text></g>')
+    profile = ridge(0, 0)
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1056 472" role="img" aria-labelledby="title desc">
+<title id="title">Contribution telemetry · {s['total']:,} contributions</title>
+<desc id="desc">A light traces monthly contributions from {first}. Current streak {s['current']} days, longest streak {s['longest']} days, best month {best_label} with {best_value}.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#101c28"/><stop offset=".6" stop-color="#111828"/><stop offset="1" stop-color="#172637"/></linearGradient>
+  <linearGradient id="face" x2="0" y2="1"><stop stop-color="#479da0" stop-opacity=".5"/><stop offset="1" stop-color="#152b36" stop-opacity=".25"/></linearGradient>
+  <filter id="halo" x="-10%" width="120%" y="-60%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
 <style>
-text{{font-family:Inter,'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif}}
-.big{{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-size:48px;fill:{TEXT}}}
-.lbl{{font-family:'JetBrains Mono',Consolas,'SF Mono',Menlo,monospace;font-size:12px;letter-spacing:2px;fill:{ACCENT}}}
-.sub{{font-size:14px;fill:{MUTED}}}
-.yr{{font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:13px}}
-.bar{{animation:breathe 6s ease-in-out infinite}}
-@keyframes breathe{{0%,100%{{opacity:1}}50%{{opacity:.78}}}}
-.pulse{{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}}
-@keyframes pulse{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(1.6);opacity:.4}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+text{{font:14px monospace;fill:#b4c9d0}} .value{{font:46px system-ui,sans-serif;fill:#f2f8f3}}
+.trace{{stroke-dasharray:5 95;animation:travel 9s linear infinite}}
+@keyframes travel{{from{{stroke-dashoffset:5}}to{{stroke-dashoffset:-95}}}}
+@media(prefers-reduced-motion:reduce){{.trace{{animation:none;stroke-dasharray:none}}}}
 </style>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="{BG}" stroke="{LINE}"/>
-{legend}
-{''.join(stat_svg)}
-<line x1="70" x2="{W - 70}" y1="180" y2="180" stroke="{LINE}"/>
-{grid}
-<path d="M{left} {base_y}h{right - left}l{depth} -{depth}" fill="none" stroke="{MUTED}" stroke-opacity=".5"/>
-{''.join(bars)}
+<rect width="1056" height="472" rx="14" fill="url(#sky)"/>
+<path d="M32 49V28h22m948 0h22v21M32 422v22h22m948 0h22v-22" stroke="#56818a" fill="none"/>
+<text x="56" y="52" style="font-size:19px;fill:#b6f5de">Contribution telemetry</text>
+<text x="1000" y="52" text-anchor="end">UPDATED {today.isoformat()}</text>
+{''.join(stats)}
+<path d="M56 196H1000" stroke="#354d58"/>
+<text x="56" y="226">Monthly activity</text>
+<path d="{profile} L{points[-1][0]:.1f} {floor} H{left}Z" fill="url(#face)"/>
+<g fill="none" stroke-linejoin="round">{''.join(layers)}
+<path d="{profile}" pathLength="100" class="trace" stroke="#67ffd6" stroke-width="5" filter="url(#halo)"/>
+<path d="{profile}" pathLength="100" class="trace" stroke="#e2fff8" stroke-width="2.5"/></g>
 {''.join(labels)}
-<text x="{W - 70}" y="{H - 22}" text-anchor="end" class="sub" font-size="12">monthly contributions · updated {today.isoformat()}</text>
-</svg>
-"""
+</svg>"""
 
 
 def self_test():
