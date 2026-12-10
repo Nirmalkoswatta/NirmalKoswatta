@@ -1,34 +1,134 @@
-[![Nirmal Koswatta — DevOps Engineer in Sri Lanka](./profile/hero.svg)](https://nirmalkoswatta.github.io/portfolio-/)
+<p align="center">
+  <img src="./profile/hero.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack" />
+</p>
 
-I build deployment pipelines and run applications on Kubernetes and AWS. My favorite part of a release is the rehearsal: testing how to roll it back before anyone needs to.
+<p align="center">
+  <b>DevOps Engineer · SLIIT Computer Science graduate · Sri Lanka</b><br/>
+  I run Kubernetes, GitOps and CI/CD for real production apps, and I can build the apps too.<br/>
+  <sub>🟢 Open to <b>DevOps / Platform / Cloud Engineering</b> roles</sub>
+</p>      
 
-[Explore my portfolio](https://nirmalkoswatta.github.io/portfolio-/) · [LinkedIn](https://www.linkedin.com/in/nirmal-koswatta-a7889b281/) · [Email me](mailto:nirmalkoza@gmail.com)
+<p align="center">
+  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="https://img.shields.io/badge/Portfolio-0369a1?style=for-the-badge&logo=googlechrome&logoColor=ffffff" alt="Portfolio" /></a>
+  <a href="https://linkedin.com/in/nirmal-koswatta-a7889b281"><img src="https://img.shields.io/badge/LinkedIn-161613?style=for-the-badge&logo=linkedin&logoColor=7dd3fc" alt="LinkedIn" /></a>
+  <a href="mailto:nirmalkoza@gmail.com"><img src="https://img.shields.io/badge/Hire_me-161613?style=for-the-badge&logo=gmail&logoColor=86efac" alt="Email me" /></a>
+</p>
 
-## In production
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=7DD3FC&center=true&vCenter=true&width=640&lines=Kubernetes+%E2%80%A2+ArgoCD+%E2%80%A2+Helm;GitHub+Actions+%E2%80%A2+Trivy+%E2%80%A2+push-to-deploy;Terraform+%E2%80%A2+Ansible+%E2%80%A2+AWS+%E2%80%A2+Azure;Prometheus+%E2%80%A2+Grafana+%E2%80%A2+OpenTelemetry" alt="Typing animation of my DevOps stack" />
+</p>
 
-At **Zuse Technologies**, I mapped 67 Argo CD applications to their repositories and wrote the staging and rollback runbooks. For a live WordPress PHP upgrade, I ran the old and new PHP-FPM versions side by side. Switching a single socket let me move traffic over and kept rollback within ten seconds.
+## `~/what-i-do`
 
-At **Fortude**, I worked on container and pipeline security. I replaced containers running as root with distroless images and verified the changes in test deployments.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-## Selected repositories
+**☸️ Platform & GitOps**<br/>
+Run dozens of apps on a self-managed Kubernetes cluster. ArgoCD ApplicationSets, Helm charts, Gateway API ingress, and staging environments set up for new apps from start to finish.
 
-| Project | What you can explore |
-| --- | --- |
-| [System Monitoring Tool](https://github.com/Nirmalkoswatta/System-Monitoring-Tool) | Follow a container from its system metrics and logs to a live dashboard and alerts. |
-| [Cloud Expense Optimizer](https://github.com/Nirmalkoswatta/Cloud-Expense-Optimizer) | Explore how a FastAPI backend analyzes AWS spending and identifies savings. |
-| [Ceylon Bee Honey](https://github.com/Nirmalkoswatta/CeylonBeeHoney) | A Sri Lankan storefront with scroll-driven ingredient photography, a shopping cart, checkout and admin order reporting. |
+</td>
+<td width="33%" valign="top">
 
-## On my workbench
+**🚀 CI/CD & DevSecOps**<br/>
+A central GitHub Actions pipeline shared by many repos: image builds, Trivy scans, GitOps tag bumps, and push-to-deploy, with secrets kept out of git.
 
-I’m bringing logs, metrics and traces together on Kubernetes with Grafana and OpenTelemetry. I’m also working on SLOs and burn-rate alerts so that a page on call reflects what users are experiencing.
+</td>
+<td width="33%" valign="top">
 
-**Education** · BSc (Hons) Computer Science, University of Bedfordshire · Higher National Diploma in Information Technology, SLIIT City University
+**☁️ Cloud & Ops**<br/>
+AWS (EC2, S3, IAM, Lightsail) with Terraform + Ansible, Cloudflare DNS, production incident response, outage fixes, and in-place upgrades with rollback plans.
 
-Open to DevOps, platform and cloud engineering roles. [Get in touch](mailto:nirmalkoza@gmail.com).
+</td>
+</tr>
+</table>
 
-<details>
-<summary>GitHub contributions</summary>
+## `~/featured-projects`
 
-![All-time GitHub contributions](./profile/contributions.svg)
+<table>
+<tr>
+<td width="50%" valign="top">
 
-</details>
+### [System Monitoring Tool](https://github.com/NirmalKoswatta/System-Monitoring-Tool)
+Lightweight monitoring for containers, logs and system metrics, with real-time dashboards and alerts.<br/>
+<sub>`observability` `docker` `dashboards` `alerting`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+### [Cloud Expense Optimizer](https://github.com/NirmalKoswatta/Cloud-Expense-Optimizer)
+Full-stack app that analyses AWS spend and suggests ways to reduce cost. Backend in FastAPI.<br/>
+<sub>`aws` `finops` `python` `fastapi`</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [Bug Tracker](https://github.com/NirmalKoswatta/Bugtracker)
+Laravel + Blade bug tracker on MySQL with role-based access control.<br/>
+<sub>`laravel` `php` `mysql` `rbac`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+### [AI Talent Matching](https://github.com/NirmalKoswatta/fashionapp)
+React + Node/Express APIs + a Python CLIP service that matches portfolios to roles.<br/>
+<sub>`microservices` `node` `python` `ml`</sub>
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### [AI Resume Analyzer](https://github.com/NirmalKoswatta/AI-Resume-Analyzer-for-Students)
+Reads PDF resumes and scores ATS-friendliness, structure, skills and role fit.<br/>
+<sub>`python` `nlp` `pdf`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+### [Employee Management System](https://github.com/NirmalKoswatta/Employe-Management-Systemm)
+Spring Boot REST API with an Angular + SCSS front end.<br/>
+<sub>`java` `spring-boot` `angular`</sub>
+
+</td>
+</tr>
+</table>
+
+## `~/now`
+
+```yaml
+building:  observability platform: Grafana LGTM + OpenTelemetry on Kubernetes, deployed with ArgoCD
+learning:  SLOs and burn-rate alerting, secrets management with External Secrets
+off-duty:  boxing 🥊 (discipline, focus and consistency carry straight into on-call)
+```
+
+## `~/stack`
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=kubernetes,docker,terraform,ansible,aws,azure,githubactions,linux,nginx,cloudflare,grafana,prometheus&perline=12&theme=dark" alt="Kubernetes, Docker, Terraform, Ansible, AWS, Azure, GitHub Actions, Linux, Nginx, Cloudflare, Grafana, Prometheus" /><br/><br/>
+  <img src="https://skillicons.dev/icons?i=laravel,php,nodejs,spring,java,python,go,react,angular,ts,mongodb,postgres,mysql,redis,git,bash&perline=16&theme=dark" alt="Laravel, PHP, Node.js, Spring, Java, Python, Go, React, Angular, TypeScript, MongoDB, PostgreSQL, MySQL, Redis, Git, Bash" />
+</p>
+
+## `~/contributions --all-time`
+
+<p align="center">
+  <img src="./profile/contributions.svg" width="100%" alt="All-time GitHub contributions as 3D monthly bars, with total, current streak, longest streak and best month" />
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake.svg" width="100%" alt="Snake eating my contribution graph" />
+  </picture>
+</p> 
+
+<p align="center">
+  <b>Hiring for DevOps or platform work?</b> <a href="mailto:nirmalkoza@gmail.com">Email me</a> or message me on <a href="https://linkedin.com/in/nirmal-koswatta-a7889b281">LinkedIn</a>.<br/>
+  <sub>Elsewhere: <a href="https://instagram.com/nirmal_kosa">Instagram</a> · <a href="https://twitter.com/NKosa003">X</a></sub>
+</p>
+
+<p align="center">
+  <img src="./profile/footer.svg" width="100%" alt="Thanks for visiting" />
+</p>
