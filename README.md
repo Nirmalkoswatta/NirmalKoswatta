@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/ascii-masthead.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack, with an ASCII portrait" /></a>
+  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/server-masthead.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack, with four rackmount servers" /></a>
 </p>
 
 <p align="center">
