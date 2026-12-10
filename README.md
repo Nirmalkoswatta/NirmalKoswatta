@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./profile/hero.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack" />
+  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/hero.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack, with an ASCII portrait" /></a>
 </p>
 
 <p align="center">
@@ -16,10 +16,6 @@
 
 <p align="center">
   <img src="./profile/stack-terminal.svg" width="100%" alt="Kubernetes, CI/CD, infrastructure and observability toolchain" />
-</p>
-
-<p align="center">
-  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/portrait-terminal.svg" width="100%" alt="Nirmal Koswatta: portrait drawn entirely in moving terminal glyphs. Open my portfolio." /></a>
 </p>
 
 ## `~/what-i-do`
