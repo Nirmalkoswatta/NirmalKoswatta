@@ -18,6 +18,10 @@
   <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=7DD3FC&center=true&vCenter=true&width=640&lines=Kubernetes+%E2%80%A2+ArgoCD+%E2%80%A2+Helm;GitHub+Actions+%E2%80%A2+Trivy+%E2%80%A2+push-to-deploy;Terraform+%E2%80%A2+Ansible+%E2%80%A2+AWS+%E2%80%A2+Azure;Prometheus+%E2%80%A2+Grafana+%E2%80%A2+OpenTelemetry" alt="Typing animation of my DevOps stack" />
 </p>
 
+<p align="center">
+  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/portrait-terminal.svg" width="100%" alt="Nirmal Koswatta: animated ASCII sketch dissolving into a studio portrait. Open my portfolio." /></a>
+</p>
+
 ## `~/what-i-do`
 
 <table>
