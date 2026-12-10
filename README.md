@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/server-masthead.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack, with four rackmount servers" /></a>
+  <img src="./profile/hero.svg" width="100%" alt="Nirmal Koswatta — DevOps Engineer · Cloud & Platform · Full-Stack" />
 </p>
 
 <p align="center">
@@ -15,11 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="./profile/stack-terminal.svg" width="100%" alt="Kubernetes, CI/CD, infrastructure and observability toolchain" />
-</p>
-
-<p align="center">
-  <a href="https://nirmalkoswatta.github.io/portfolio-/"><img src="./profile/portrait-terminal.svg" width="100%" alt="Nirmal Koswatta: portrait drawn entirely in moving terminal glyphs. Open my portfolio." /></a>
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=7DD3FC&center=true&vCenter=true&width=640&lines=Kubernetes+%E2%80%A2+ArgoCD+%E2%80%A2+Helm;GitHub+Actions+%E2%80%A2+Trivy+%E2%80%A2+push-to-deploy;Terraform+%E2%80%A2+Ansible+%E2%80%A2+AWS+%E2%80%A2+Azure;Prometheus+%E2%80%A2+Grafana+%E2%80%A2+OpenTelemetry" alt="Typing animation of my DevOps stack" />
 </p>
 
 ## `~/what-i-do`
@@ -118,8 +114,15 @@ off-duty:  boxing 🥊 (discipline, focus and consistency carry straight into on
 ## `~/contributions --all-time`
 
 <p align="center">
-  <img src="./profile/contributions.svg" width="100%" alt="All-time GitHub contributions as an animated monthly wireframe landscape, with total, current streak, longest streak and best month" />
+  <img src="./profile/contributions.svg" width="100%" alt="All-time GitHub contributions as 3D monthly bars, with total, current streak, longest streak and best month" />
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake-dark.svg" />
+    <img src="https://raw.githubusercontent.com/NirmalKoswatta/NirmalKoswatta/output/github-snake.svg" width="100%" alt="Snake eating my contribution graph" />
+  </picture>
+</p> 
 
 <p align="center">
   <b>Hiring for DevOps or platform work?</b> <a href="mailto:nirmalkoza@gmail.com">Email me</a> or message me on <a href="https://linkedin.com/in/nirmal-koswatta-a7889b281">LinkedIn</a>.<br/>
