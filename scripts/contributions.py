@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render an all-time 3D contribution card (profile/contributions.svg) from the GitHub GraphQL API.
+"""Render an all-time contribution card (profile/contributions.svg) from the GitHub GraphQL API.
 
 GitHub's contribution calendar is limited to one year per query, so we fetch every
 contribution year and stitch the days together. Stdlib only.
@@ -19,7 +19,6 @@ API = "https://api.github.com/graphql"
 BG, SURFACE, TEXT, MUTED, ACCENT = "#0e0e0c", "#161613", "#ecebe6", "#9c998f", "#7dd3fc"
 LINE = "rgba(236,235,230,.10)"
 # One calm hue per year; the newest year always gets the portfolio accent (sky).
-YEAR_HUES = ["#c4b5fd", "#86efac", "#fcd34d", "#fda4af", ACCENT]
 
 
 def gql(token, query, variables):
@@ -81,42 +80,8 @@ def esc(s):
     return str(s).replace("&", "&amp;").replace("<", "&lt;")
 
 
-def render(s, today):
-    W, H = 1200, 470
-    months = list(s["months"].items())
-    years = sorted({k[:4] for k, _ in months})
-    hue = {y: YEAR_HUES[-len(years) + i] if len(years) <= len(YEAR_HUES) else YEAR_HUES[i % len(YEAR_HUES)]
-           for i, y in enumerate(years)}
-    peak = max([v for _, v in months] + [1])
-
-    # Chart geometry: oblique 3D bars on a floor.
-    left, right, base_y, max_h, depth = 70, W - 90, 400, 190, 10
-    n = max(len(months), 1)
-    slot = (right - left) / n
-    bw = max(min(slot * 0.62, 26), 4)
-
-    def shade(hex_, f):
-        r, g, b = (int(hex_[i:i + 2], 16) for i in (1, 3, 5))
-        return "#%02x%02x%02x" % tuple(max(0, min(255, int(c * f))) for c in (r, g, b))
-
-    bars, labels = [], []
-    for i, (key, v) in enumerate(months):
-        x = left + i * slot + (slot - bw) / 2
-        h = max(v / peak * max_h, 2)
-        c = hue[key[:4]]
-        top = base_y - h
-        is_now = key == f"{today.year}-{today.month:02d}"
-        bars.append(
-            f'<g class="bar" style="animation-delay:{i * 0.06:.2f}s"><title>{key}: {v} contributions</title>'
-            f'<path d="M{x + bw:.1f} {base_y}l{depth} -{depth}V{top - depth:.1f}l-{depth} {depth}Z" fill="{shade(c, .55)}"/>'
-            f'<rect x="{x:.1f}" y="{top:.1f}" width="{bw:.1f}" height="{h:.1f}" fill="{shade(c, .82)}"/>'
-            f'<path d="M{x:.1f} {top:.1f}l{depth} -{depth}h{bw:.1f}l-{depth} {depth}Z" fill="{c}"/>'
-            + (f'<circle class="pulse" cx="{x + bw / 2 + depth / 2:.1f}" cy="{top - depth - 12:.1f}" r="4" fill="{c}"/>' if is_now else "")
-            + "</g>"
-        )
-        if key.endswith("-01") or i == 0:
-            labels.append(f'<text x="{x:.1f}" y="{base_y + 30}" class="yr" fill="{c}">{key[:4]}</text>')
-
+def render(s):
+    W, H = 1200, 210
     first = dt.date.fromisoformat(s["first"]).strftime("%b %Y")
     best_key, best_val = s["best"]
     best_lbl = dt.date.fromisoformat(best_key + "-01").strftime("%b %Y") if best_key else "—"
@@ -136,15 +101,6 @@ def render(s, today):
             f'<text y="124" class="big">{esc(big)}</text>'
             f'<text y="148" class="sub">{esc(sub)}</text></g>'
         )
-    grid = "".join(
-        f'<line x1="{left}" x2="{right + depth}" y1="{base_y - max_h * f:.0f}" y2="{base_y - max_h * f:.0f}" stroke="{LINE}" stroke-dasharray="2 6"/>'
-        for f in (0.25, 0.5, 0.75, 1)
-    )
-    legend = "".join(
-        f'<g transform="translate({W - 90 - (len(years) - i) * 78} 40)"><rect width="10" height="10" rx="2" y="-9" fill="{hue[y]}"/>'
-        f'<text x="16" class="sub">{y}</text></g>'
-        for i, y in enumerate(years)
-    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
 <title id="t">All-time GitHub contributions: {s['total']:,} since {first}; current streak {s['current']} days, longest {s['longest']} days.</title>
 <style>
@@ -152,22 +108,9 @@ text{{font-family:Inter,'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-ser
 .big{{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-size:48px;fill:{TEXT}}}
 .lbl{{font-family:'JetBrains Mono',Consolas,'SF Mono',Menlo,monospace;font-size:12px;letter-spacing:2px;fill:{ACCENT}}}
 .sub{{font-size:14px;fill:{MUTED}}}
-.yr{{font-family:'JetBrains Mono',Consolas,Menlo,monospace;font-size:13px}}
-.bar{{animation:breathe 6s ease-in-out infinite}}
-@keyframes breathe{{0%,100%{{opacity:1}}50%{{opacity:.78}}}}
-.pulse{{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-in-out infinite}}
-@keyframes pulse{{0%,100%{{transform:scale(1);opacity:1}}50%{{transform:scale(1.6);opacity:.4}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
 </style>
 <rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="{BG}" stroke="{LINE}"/>
-{legend}
 {''.join(stat_svg)}
-<line x1="70" x2="{W - 70}" y1="180" y2="180" stroke="{LINE}"/>
-{grid}
-<path d="M{left} {base_y}h{right - left}l{depth} -{depth}" fill="none" stroke="{MUTED}" stroke-opacity=".5"/>
-{''.join(bars)}
-{''.join(labels)}
-<text x="{W - 70}" y="{H - 22}" text-anchor="end" class="sub" font-size="12">monthly contributions · updated {today.isoformat()}</text>
 </svg>
 """
 
@@ -182,7 +125,7 @@ def self_test():
     assert s["longest"] == 4, s
     assert s["first"] == "2025-01-01" and list(s["months"])[0] == "2025-01" and list(s["months"])[-1] == "2026-11"
     assert s["best"] == ("2026-11", 6), s
-    assert "<svg" in render(s, t)
+    assert "<svg" in render(s)
     print("self-test ok")
 
 
@@ -196,5 +139,5 @@ if __name__ == "__main__":
     today = dt.datetime.now(dt.timezone.utc).date()
     summary = summarise(fetch_days(token, user), today)
     with open(out, "w", encoding="utf-8") as f:
-        f.write(render(summary, today))
+        f.write(render(summary))
     print(f"wrote {out}: {summary['total']} contributions, streak {summary['current']}/{summary['longest']}")

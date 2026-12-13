@@ -114,7 +114,7 @@ off-duty:  boxing 🥊 (discipline, focus and consistency carry straight into on
 ## `~/contributions --all-time`
 
 <p align="center">
-  <img src="./profile/contributions.svg" width="100%" alt="All-time GitHub contributions as 3D monthly bars, with total, current streak, longest streak and best month" />
+  <img src="./profile/contributions.svg" width="100%" alt="All-time GitHub contributions with total, current streak, longest streak and best month" />
 </p>
 
 <p align="center">
