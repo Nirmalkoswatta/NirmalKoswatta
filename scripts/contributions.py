@@ -15,11 +15,6 @@ from collections import OrderedDict
 
 API = "https://api.github.com/graphql"
 
-# Portfolio palette (Desktop/portfolio/src/styles/_tokens.scss, dark theme).
-BG, SURFACE, TEXT, MUTED, ACCENT = "#0e0e0c", "#161613", "#ecebe6", "#9c998f", "#7dd3fc"
-LINE = "rgba(236,235,230,.10)"
-# One calm hue per year; the newest year always gets the portfolio accent (sky).
-
 
 def gql(token, query, variables):
     req = urllib.request.Request(
@@ -73,44 +68,86 @@ def summarise(days, today):
         if d[:7] in months:
             months[d[:7]] += days[d]
     best = max(months.items(), key=lambda kv: kv[1]) if months else ("", 0)
-    return {"total": total, "current": cur, "longest": longest, "first": first, "months": months, "best": best}
+    start = today - dt.timedelta(days=195)
+    recent = [days.get((start + dt.timedelta(days=i)).isoformat(), 0) for i in range(196)]
+    return {"total": total, "current": cur, "longest": longest, "first": first,
+            "months": months, "best": best, "recent": recent,
+            "start": start.isoformat(), "end": today.isoformat()}
 
 
-def esc(s):
-    return str(s).replace("&", "&amp;").replace("<", "&lt;")
+def skyline(s):
+    # Each week is a column. Draw the back row first so the near faces occlude it.
+    import math
+
+    days = s["recent"]
+    peak = max(max(days), 1)
+    towers = []
+    for row in range(7):
+        for week in range(28):
+            count = days[week * 7 + row]
+            level = math.log1p(count) / math.log1p(peak)
+            h = round(117 * level) + 3
+            x, y = 51 + 37 * week + 12 * row, 302 + row * 17
+            tone = 0 if not count else 1 + min(3, int(level * 4))
+            towers.append(
+                f'<g transform="translate({x} {y})" class="t{tone}">'
+                f'<path d="M0 0h32v-{h}l-9 -12h-32v{h}Z" fill="#061329"/>'
+                f'<path d="M0 0h32v-{h}H0Z" fill="url(#wall{tone})"/>'
+                f'<path d="M0 0l-9 -12v-{h}l9 12Z" opacity=".48"/>'
+                f'<path d="M0 -{h}h32l-9 -12h-32Z"/>'
+                f'<path d="M2 -3v-{max(0,h-6)}" stroke="#07142c" stroke-opacity=".28" stroke-width="58" stroke-dasharray="1 6" transform="translate(14) scale(.5 1)"/>'
+                f'<path class="sweep" style="animation-delay:{week * .18:.2f}s" '
+                f'd="M0 -{h}h32l-9 -12h-32Z"/></g>'
+            )
+    return "\n".join(towers)
 
 
 def render(s):
-    W, H = 1200, 210
     first = dt.date.fromisoformat(s["first"]).strftime("%b %Y")
     best_key, best_val = s["best"]
-    best_lbl = dt.date.fromisoformat(best_key + "-01").strftime("%b %Y") if best_key else "—"
+    best_lbl = dt.date.fromisoformat(best_key + "-01").strftime("%b %Y")
     stats = [
-        (f"{s['total']:,}", "Total contributions", f"since {first}"),
-        (f"{s['current']}", "Current streak", "days in a row"),
-        (f"{s['longest']}", "Longest streak", "days"),
-        (f"{best_val:,}", "Best month", best_lbl),
+        ("Contributions", f"{s['total']:,}", f"since {first}"),
+        ("Current streak", f"{s['current']}", "days"),
+        ("Longest streak", f"{s['longest']}", "days"),
+        ("Best month", f"{best_val:,}", best_lbl),
     ]
-    stat_svg = []
-    for i, (big, lbl, sub) in enumerate(stats):
-        x = 70 + i * 270
-        stat_svg.append(
-            f'<g transform="translate({x} 0)">'
-            + (f'<line x1="-28" y1="70" x2="-28" y2="140" stroke="{LINE}"/>' if i else "")
-            + f'<text y="72" class="lbl">{esc(lbl).upper()}</text>'
-            f'<text y="124" class="big">{esc(big)}</text>'
-            f'<text y="148" class="sub">{esc(sub)}</text></g>'
-        )
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t">
-<title id="t">All-time GitHub contributions: {s['total']:,} since {first}; current streak {s['current']} days, longest {s['longest']} days.</title>
+    labels = "".join(
+        f'<g transform="translate({44 + i * 294} 0)">'
+        f'<text y="44" class="label">{title.upper()}</text>'
+        f'<text y="109" class="value">{value}</text>'
+        f'<text y="139">{sub}</text></g>'
+        for i, (title, value, sub) in enumerate(stats)
+    )
+    colors = ["#193553", "#2258a4", "#1686ec", "#32c6ff", "#64ffe0"]
+    styles = "".join(f".t{i}{{fill:{c}}}" for i, c in enumerate(colors))
+    walls = "".join(
+        f'<linearGradient id="wall{i}" x2="0" y2="1">'
+        f'<stop stop-color="{c}" stop-opacity=".76"/>'
+        '<stop offset="1" stop-color="#0b244a"/></linearGradient>'
+        for i, c in enumerate(colors)
+    )
+    return f"""<!-- profile/contributions.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="title desc">
+<title id="title">{s['total']:,} contributions since {first}. Streaks in days, current {s['current']}, longest {s['longest']}. Best month {best_lbl}, {best_val:,}.</title>
+<desc id="desc">Daily contributions for 28 weeks ending {s['end']}. Height uses a logarithmic scale. The highest day had {max(s['recent'])} contributions.</desc>
+<defs>{walls}</defs>
 <style>
-text{{font-family:Inter,'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif}}
-.big{{font-family:'Instrument Serif',Georgia,'Times New Roman',serif;font-size:48px;fill:{TEXT}}}
-.lbl{{font-family:'JetBrains Mono',Consolas,'SF Mono',Menlo,monospace;font-size:12px;letter-spacing:2px;fill:{ACCENT}}}
-.sub{{font-size:14px;fill:{MUTED}}}
+text{{font:20px Consolas,monospace;fill:#b1cee9}}
+.label{{font-size:21px;letter-spacing:1px;fill:#64ffe0}}
+.value{{font:700 58px 'Segoe UI',Arial,sans-serif;fill:#eefaff}}
+{styles}
+.sweep{{fill:#edffff;opacity:0}}
+@media(prefers-reduced-motion:no-preference){{.sweep{{animation:scan 8s linear infinite}}}}
+@keyframes scan{{0%,12%,100%{{opacity:0}}4%{{opacity:.78}}}}
 </style>
-<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="20" fill="{BG}" stroke="{LINE}"/>
-{''.join(stat_svg)}
+<rect width="1200" height="492" rx="22" fill="#060d1d"/>
+{labels}
+<path stroke="#244467" d="M44 165H1156"/>
+{skyline(s)}
+<text x="44" y="464">{s['start']}</text>
+<text x="600" y="464" text-anchor="middle" class="label">28 WEEKS / DAILY CONTRIBUTIONS</text>
+<text x="1156" y="464" text-anchor="end">{s['end']}</text>
 </svg>
 """
 
@@ -123,9 +160,15 @@ def self_test():
     assert s["total"] == 10, s  # future day excluded
     assert s["current"] == 3, s  # empty today doesn't break the streak
     assert s["longest"] == 4, s
-    assert s["first"] == "2025-01-01" and list(s["months"])[0] == "2025-01" and list(s["months"])[-1] == "2026-11"
+    assert s["first"] == "2025-01-01" and next(iter(s["months"])) == "2025-01" and next(reversed(s["months"])) == "2026-11"
     assert s["best"] == ("2026-11", 6), s
-    assert "<svg" in render(s)
+    from xml.etree import ElementTree
+
+    assert len(s["recent"]) == 196 and s["recent"][-4:] == [2, 1, 3, 0]
+    for sample in (s, summarise({}, t)):
+        svg = render(sample)
+        ElementTree.fromstring(svg)
+        assert svg.count('class="sweep"') == 196
     print("self-test ok")
 
 
@@ -136,7 +179,7 @@ if __name__ == "__main__":
     user = sys.argv[1]
     out = sys.argv[2] if len(sys.argv) > 2 else "profile/contributions.svg"
     token = os.environ.get("GITHUB_TOKEN") or sys.exit("GITHUB_TOKEN is required")
-    today = dt.datetime.now(dt.timezone.utc).date()
+    today = dt.datetime.now(dt.UTC).date()
     summary = summarise(fetch_days(token, user), today)
     with open(out, "w", encoding="utf-8") as f:
         f.write(render(summary))
