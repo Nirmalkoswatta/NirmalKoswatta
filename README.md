@@ -1,5 +1,5 @@
 <!-- README.md -->
-# [![Nirmal Koswatta · DevOps Engineer. Explore my portfolio.](./profile/hero.svg)](https://portfolio-zeta-ecru-80.vercel.app/)
+# [![Nirmal Koswatta · DevOps Engineer. Explore my portfolio.](./profile/deployment.svg)](https://portfolio-zeta-ecru-80.vercel.app/)
 
 <p align="center">
   <strong><a href="https://portfolio-zeta-ecru-80.vercel.app/">Portfolio</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/nirmal-koswatta/">LinkedIn</a> &nbsp; · &nbsp; <a href="mailto:nirmalkoza@gmail.com">Email me</a></strong>
@@ -58,7 +58,7 @@ Ranks portfolios by how closely they match a role.
 
 Each tower represents one day. Taller towers mean more contributions, with a logarithmic scale that keeps quieter days visible.
 
-![My all-time GitHub stats and 28 weeks of daily contributions as an animated 3D skyline](./profile/contributions.svg)
+![My all-time GitHub stats and 28 weeks of daily contributions as an animated 3D skyline](./profile/skyline.svg)
 
 <p align="center">
   <strong>Open to DevOps, platform and cloud engineering roles.</strong><br/>

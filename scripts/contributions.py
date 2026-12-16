@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render an all-time contribution card (profile/contributions.svg) from the GitHub GraphQL API.
+"""Render an all-time contribution card (profile/skyline.svg) from the GitHub GraphQL API.
 
 GitHub's contribution calendar is limited to one year per query, so we fetch every
 contribution year and stitch the days together. Stdlib only.
@@ -14,6 +14,7 @@ import urllib.request
 from collections import OrderedDict
 
 API = "https://api.github.com/graphql"
+ACTIVITY_LEVELS = (1, 6, 25, 75)
 
 
 def gql(token, query, variables):
@@ -88,7 +89,7 @@ def skyline(s):
             level = math.log1p(count) / math.log1p(peak)
             h = round(117 * level) + 3
             x, y = 51 + 37 * week + 12 * row, 302 + row * 17
-            tone = 0 if not count else 1 + min(3, int(level * 4))
+            tone = sum(count >= threshold for threshold in ACTIVITY_LEVELS)
             towers.append(
                 f'<g transform="translate({x} {y})" class="t{tone}">'
                 f'<path d="M0 0h32v-{h}l-9 -12h-32v{h}Z" fill="#061329"/>'
@@ -119,34 +120,42 @@ def render(s):
         f'<text y="139">{sub}</text></g>'
         for i, (title, value, sub) in enumerate(stats)
     )
-    colors = ["#193553", "#2258a4", "#1686ec", "#32c6ff", "#64ffe0"]
+    colors = ["#1e3855", "#8bcfff", "#36d6a0", "#ffd15c", "#ff7066"]
     styles = "".join(f".t{i}{{fill:{c}}}" for i, c in enumerate(colors))
+    legend = "".join(
+        f'<rect x="{148 + i * 104}" y="-9" width="17" height="17" rx="2" fill="{colors[i + 1]}"/>'
+        f'<text x="{176 + i * 104}" y="7">{threshold}+</text>'
+        for i, threshold in enumerate(ACTIVITY_LEVELS)
+    )
     walls = "".join(
         f'<linearGradient id="wall{i}" x2="0" y2="1">'
         f'<stop stop-color="{c}" stop-opacity=".76"/>'
         '<stop offset="1" stop-color="#0b244a"/></linearGradient>'
         for i, c in enumerate(colors)
     )
-    return f"""<!-- profile/contributions.svg -->
+    return f"""<!-- profile/skyline.svg -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="492" viewBox="0 0 1200 492" role="img" aria-labelledby="title desc">
 <title id="title">{s['total']:,} contributions since {first}. Streaks in days, current {s['current']}, longest {s['longest']}. Best month {best_lbl}, {best_val:,}.</title>
 <desc id="desc">Daily contributions for 28 weeks ending {s['end']}. Height uses a logarithmic scale. The highest day had {max(s['recent'])} contributions.</desc>
 <defs>{walls}</defs>
 <style>
 text{{font:20px Consolas,monospace;fill:#b1cee9}}
-.label{{font-size:21px;letter-spacing:1px;fill:#64ffe0}}
-.value{{font:700 58px 'Segoe UI',Arial,sans-serif;fill:#eefaff}}
+.label{{font-size:21px;letter-spacing:1px;fill:#a3cee8}}
+.value{{font:700 58px 'Segoe UI',Arial,sans-serif;fill:#f4f5ef}}
 {styles}
 .sweep{{fill:#edffff;opacity:0}}
 @media(prefers-reduced-motion:no-preference){{.sweep{{animation:scan 8s linear infinite}}}}
 @keyframes scan{{0%,12%,100%{{opacity:0}}4%{{opacity:.78}}}}
 </style>
-<rect width="1200" height="492" rx="22" fill="#060d1d"/>
+<rect width="1200" height="492" rx="12" fill="#060d1d"/>
 {labels}
 <path stroke="#244467" d="M44 165H1156"/>
 {skyline(s)}
 <text x="44" y="464">{s['start']}</text>
-<text x="600" y="464" text-anchor="middle" class="label">28 WEEKS / DAILY CONTRIBUTIONS</text>
+<g transform="translate(334 457)">
+<text y="7">28 WEEKS</text>
+{legend}
+</g>
 <text x="1156" y="464" text-anchor="end">{s['end']}</text>
 </svg>
 """
@@ -177,7 +186,7 @@ if __name__ == "__main__":
         self_test()
         sys.exit()
     user = sys.argv[1]
-    out = sys.argv[2] if len(sys.argv) > 2 else "profile/contributions.svg"
+    out = sys.argv[2] if len(sys.argv) > 2 else "profile/skyline.svg"
     token = os.environ.get("GITHUB_TOKEN") or sys.exit("GITHUB_TOKEN is required")
     today = dt.datetime.now(dt.UTC).date()
     summary = summarise(fetch_days(token, user), today)
