@@ -7,8 +7,6 @@
 
 I’m a **DevOps engineer in Sri Lanka**. I run Kubernetes staging environments, automate deployments with Argo CD and manage production releases on AWS.
 
-For a WordPress upgrade, I ran two versions of PHP-FPM side by side. Switching a single socket let me move traffic without downtime. If the new version failed, I could switch back in **10 seconds**.
-
 ## Selected projects
 
 <table>
